@@ -2,9 +2,11 @@
 
 一款用 Three.js 制作的第一人称高原遭遇战游戏。沿加勒万河谷的河岸推进，或在藏南山口的湖岸与坡地间自由探索。游戏为单人对战，队友和对手由电脑控制。地图经过缩放，装备参数、阵地与对局均为虚构。
 
-**[下载单文件游戏](https://github.com/hxing7482-blip/frostline/raw/refs/heads/main/dist/雪线交锋.html)** · [查看构建好的文件](dist/雪线交锋.html)
+**[下载单文件游戏](https://github.com/hxing7482-blip/frostline/raw/refs/heads/main/dist/雪线交锋.html)** · [备用下载（ZIP）](https://github.com/hxing7482-blip/frostline/archive/refs/heads/main.zip)
 
-将 HTML 保存到电脑，用支持 WebGL 2 的浏览器打开。游戏资源已内嵌，无需安装 Node.js 或启动服务器。若 GitHub 仅显示文件信息，请点击下载原始文件的按钮。手机建议横屏，首次游玩可先将双方人数设为 20。
+下载后用支持 WebGL 2 的浏览器打开 HTML 文件。游戏资源已内嵌，无需安装 Node.js 或启动服务器。
+
+**遇到 503 或浏览器显示源码？** 请用上面的备用下载。解压后打开 `frostline-main/dist/雪线交锋.html`，单独复制这个文件也能玩。手机建议横屏，首次游玩可先将双方人数设为 20。
 
 ![游戏封面，雪山与河谷中的战士](assets/china.jpg)
 
