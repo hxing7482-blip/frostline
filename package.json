@@ -1,0 +1,20 @@
+{
+  "name": "frostline",
+  "version": "1.0.0",
+  "description": "雪线交锋 · 单文件离线运行的 Three.js 高原遭遇战游戏",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "engines": { "node": ">=22.2.0" },
+  "scripts": {
+    "build": "node build.mjs",
+    "build:local": "node build.mjs --local-photos",
+    "test": "node check.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.7"
+  }
+}

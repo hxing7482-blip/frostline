@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c141c"><title>雪线交锋 · FROSTLINE</title>
+<style>/* STYLE */</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<symbol id="peak" viewBox="0 0 62 42"><path fill="currentColor" d="M0 36 25 4l11 13-5 6-6-8L9 36H0Zm14 0 11-15 6 7L47 7l15 29H51l-5-15-12 15H14Z"/><path d="m36 36 9-11 4 11z" fill="#ffbe43"/></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3ZM17 8q4 4 0 8m3-11q6 7 0 14"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3ZM17 9l5 6m0-6-5 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="coin" viewBox="0 0 24 24"><path d="m12 1 10 5.5v11L12 23 2 17.5v-11zM15 8h-5l-3 4 3 4h5"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 4v16m8-16v16"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.4Q12 12.5 12 15m0 1.9v1.2"/></symbol>
+<symbol id="scope" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 0v8m0 8v8M0 12h8m8 0h8"/></symbol>
+<symbol id="reload" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6"/></symbol>
+<symbol id="tank" viewBox="0 0 32 24"><path d="M2 13h28l-3 6H6zM6 13l1-5h11l3 5M14 8V4m5 6h13M7 16h19"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M1 20c0-9 16-9 16 0M15 4c6 1 6 7 0 8m3 2q4 1 4 6"/></symbol>
+<symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+</svg>
+<div id="cover"><img id="hero0" alt=""><div id="shade"></div></div>
+<canvas id="scene"></canvas>
+<div id="menu">
+<header>
+<div class="brand"><svg><use href="#peak"/></svg><b>FROSTLINE</b></div>
+<nav><button data-page="deploy" class="chosen">行动部署</button><button data-page="arsenal">武器配置</button><button data-page="archive">实景档案</button></nav>
+<div class="tools">
+<span class="cash" title="本地游戏积分"><svg><use href="#coin"/></svg><span id="credits">950</span></span>
+<button data-click="help" aria-label="操作说明" title="操作说明"><svg><use href="#help"/></svg></button>
+<button data-click="mute" aria-label="声音" title="声音"><svg><use id="speaker" href="#volume"/></svg></button>
+<button data-click="fullscreen" aria-label="全屏" title="全屏"><svg><use href="#expand"/></svg></button>
+</div>
+</header>
+<main id="deploy">
+<div class="deck">
+<div class="kicker"><span></span> 高原战区 <i></i> MOUNTAIN OPERATIONS</div>
+<h1>雪线交锋</h1>
+<div class="facts"><span><svg><use href="#scope"/></svg>山地遭遇战</span><span><svg><use href="#users"/></svg><b id="balance"></b></span><span><svg><use href="#time"/></svg>6 分钟 · 前 3 分钟近战</span></div>
+<div class="label">中国阵营</div>
+<div class="choices factions"><button data-page="units"><canvas width="126" height="84"></canvas>模型检视</button>
+<button class="fly" data-click="flight"><svg><use href="#map"/></svg>空中看地图</button></div>
+<div class="label">选择战区</div>
+<div class="choices areas">
+<button data-map="0" class="chosen"><img id="map0" alt=""><span>加勒万河谷</span></button>
+<button data-map="1"><img id="map1" alt=""><span>藏南山口</span></button>
+</div>
+<div class="label">冲突人数<small>每方 20–400 人 · 中方含你</small></div>
+<div class="forces">
+  <div><label for="chinaCount">中方</label><input id="chinaCount" type="number" inputmode="numeric" min="20" max="400" value="20"><input type="range" min="20" max="400" value="20" aria-label="中方人数"></div>
+  <div><label for="indiaCount">印方</label><input id="indiaCount" type="number" inputmode="numeric" min="20" max="400" value="20"><input type="range" min="20" max="400" value="20" aria-label="印方人数"></div>
+</div>
+<div class="actions"><button data-click="start" class="primary"><b class="starticon"></b>选择冷兵器</button>
+<button data-click="visit" class="secondary"><svg><use href="#map"/></svg>自由探索</button></div>
+</div>
+</main>
+<main id="melee" hidden>
+<div class="coldList">
+  <div class="kicker"><span></span> CLOSE COMBAT</div>
+  <h2>选择冷兵器</h2>
+  <div class="label" id="zone"></div>
+  <div class="list" id="handList"></div>
+</div>
+<div id="handView">
+  <div class="weaponName"><small id="handType"></small><strong id="handName"></strong></div>
+  <button id="showMoves" data-click="moves"></button>
+  <span id="stageMove"></span>
+  <span class="rotate">↔　拖动旋转</span>
+</div>
+<div id="handActions">
+  <div id="handStats"></div>
+  <p id="combos"></p>
+  <div class="actions"><button class="primary" data-click="fight" id="fight">进入战场</button><button class="secondary" data-page="deploy">返回部署</button></div>
+</div>
+</main>
+<main id="units" hidden>
+<div class="kitPanel">
+<div class="kicker"><span></span> MODEL VIEWER</div>
+<h2>模型检视</h2>
+<div class="label">人员与载具</div>
+<div class="list"><button data-soldier="0">中方边防战士<small>我方</small></button>
+<button data-soldier="1">印方巡逻兵<small>NPC</small></button>
+<button data-soldier="2">15 式轻坦<small>中方</small></button>
+<button data-soldier="3">佐拉瓦尔轻坦<small>印方</small></button>
+<button data-soldier="4">步兵战车<small>中方</small></button>
+<button data-soldier="5">武装直升机<small>中方</small></button></div>
+<div class="label">查看距离</div>
+<div class="choices"><button id="detail" data-range="0">头肩</button><button id="whole" data-range="1">全身</button></div>
+<div class="actions"><button class="secondary" data-page="deploy">返回部署</button></div>
+</div>
+<div id="figure"><span class="rotate">↔　拖动旋转</span></div>
+</main>
+<main id="arsenal" hidden>
+<div class="kitPanel">
+<div class="kicker"><span></span> LOADOUT</div><h2>武器配置</h2>
+<div class="label">主武器与加装</div><div id="guns" class="list"></div>
+<div class="label">光学瞄具</div><div id="lenses" class="list"></div>
+<p id="account">火箭为副武器 · 加装后可在局内切换</p>
+</div>
+<div id="viewer"><div class="weaponName"><small id="className"></small><strong id="nickname"></strong></div><div class="rotate">拖动旋转　<button id="inspectWeapon" aria-pressed="false">放大检视</button></div></div>
+<div id="spec">
+<div id="stats"></div>
+<div class="actions"><button class="primary" id="equip" data-click="equip">装备</button><button class="secondary" data-page="deploy">返回部署</button></div>
+</div>
+</main>
+<main id="archive" hidden>
+<section id="tribute" aria-labelledby="salute">
+  <div class="archiveHead">
+    <div>
+      <div class="kicker"><span></span>2020 年 6 月　/　加勒万河谷</div>
+      <h2 id="salute">向解放军边防战士致敬</h2>
+    </div>
+    <button id="seeValley" class="archiveLink">河谷实景　→</button>
+  </div>
+  <div id="portraits"></div>
+  <div class="archiveNote">
+    <p><a href="https://news.sina.com.cn/c/2021-02-20/doc-ikftpnny8505368.shtml" target="_blank" rel="noopener noreferrer">央视军事原图（新浪转载）</a>　·　事迹与荣誉据<a href="https://www.xinhuanet.com/mil/2021-02/19/c_1211031254.htm" target="_blank" rel="noopener noreferrer">新华网报道</a></p>
+    <span id="archiveAction">点按照片，阅读事迹</span>
+  </div>
+</section>
+<section id="valleyView" hidden>
+<div id="archiveCopy"><div class="kicker"><span></span> FIELD ARCHIVE</div>
+<h2>加勒万河谷</h2><div class="caption">喀喇昆仑山脉　/　岩壁题字</div>
+<p>“大好河山，寸土不让”</p><p class="muted" id="cliffNote">题字沿用原图。两地山脊由公开高程数据缩放而来，岸线按卫星影像塑形，营地与对局为虚构。</p><p class="muted" style="font-size:11px">Mapzen Terrain Tiles · SRTM data courtesy of the U.S. Geological Survey.</p>
+<div class="thumbs"><button data-image="0" class="chosen"><img id="thumb0" alt="岩壁原图"></button><button data-image="1"><img id="thumb1" alt="边防官兵照片"></button></div>
+<div class="actions"><button data-click="cliff" class="primary">走近题字岩壁</button><button id="seeTribute" class="secondary">返回致敬页</button></div></div>
+<img id="photo" alt="加勒万河谷实景照片">
+</section>
+<dialog id="portraitDetail" aria-labelledby="personName">
+  <button id="closeDetail" aria-label="关闭档案">×</button>
+  <img id="fullPortrait" alt="">
+  <div class="biography">
+    <div class="kicker" id="personRole"></div>
+    <h2 id="personName"></h2>
+    <p id="personHonor"></p>
+    <p id="personStory"></p>
+    <div class="pageTurn">
+      <button id="previousPhoto" aria-label="上一位">←</button>
+      <span id="personCount"></span>
+      <button id="nextPhoto" aria-label="下一位">→</button>
+    </div>
+  </div>
+</dialog>
+</main>
+<footer><span><b></b>单人模式　·　AI 对战</span><span>虚构对局　 /　 按双方累计击败人数判定胜负</span></footer>
+</div>
+<section id="playing" hidden>
+<canvas id="hud"></canvas>
+<button id="pauseKey" data-click="pause" aria-label="暂停"><svg><use href="#pause"/></svg></button>
+<button id="chartKey" data-click="chart" aria-label="全图"><svg><use href="#map"/></svg></button>
+<div id="touch">
+<div id="stick"><i></i></div>
+<button data-key="escalate">步枪</button><button data-key="up">升</button><button data-key="down">降</button><button data-key="mount"><svg><use href="#tank"/></svg></button>
+<button data-key="reload"><svg><use href="#reload"/></svg></button>
+<button data-key="aim"><svg><use href="#scope"/></svg></button>
+<button data-key="fire">开火</button></div>
+</section>
+<section id="victory" hidden>
+  <div class="kicker"><span></span><b id="rollCall"></b></div>
+  <button data-click="skip" aria-label="跳过胜利仪式">跳过　⏭</button>
+  <p id="oath"></p>
+</section>
+<aside id="veil" hidden><div class="panel">
+<div class="kicker" id="hint"></div><h2 id="heading"></h2>
+<div id="info"></div><canvas id="chart" width="960" height="1200" hidden></canvas><div class="actions"><button class="primary" data-click="resume" id="resume"></button>
+<button class="secondary" data-page="deploy" id="back">返回部署</button></div>
+</div></aside>
+<div id="notice" hidden></div>
+<script>/* GAME */</script>
+</body></html>

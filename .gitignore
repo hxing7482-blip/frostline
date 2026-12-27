@@ -1,0 +1,22 @@
+/node_modules/
+.DS_Store
+*.log
+.env*
+
+# Regenerated from assets/relief.mjs by maps.mjs
+/assets/galwan.png
+/assets/sela.png
+
+# Local-only photo sources and the personal single-file build
+/雪线交锋.html
+/assets/inscription.png
+/assets/patrol.png
+/assets/qi-fabao.jpg
+/assets/chen-hongjun.jpg
+/assets/chen-xiangrong.jpg
+/assets/xiao-siyuan.jpg
+/assets/wang-zhuoran.jpg
+
+# Unused drafts
+/assets/crew.jpg
+/assets/india.jpg
